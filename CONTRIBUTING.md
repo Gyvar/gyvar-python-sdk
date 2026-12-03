@@ -69,7 +69,7 @@ These are repo and PyPI settings a maintainer must do once. Nothing here can be 
 
 1. **Create the PyPI project** `gyvar-python-sdk` and add a **trusted publisher** for this repo,
    the `release.yml` workflow and the `pypi` GitHub environment. No API token is stored anywhere.
-3. **Protect `main`.** Require the `PR title` and `CI` checks before merge, so the release tooling
+3. **Protect `main`.** Require the `title`, `test (3.9)` to `test (3.13)` checks before merge, so the release tooling
    always sees a valid commit title.
 4. Confirm the **PyPI project name** (`gyvar-python-sdk`) and the GitHub owner in `pyproject.toml`.
 
@@ -85,12 +85,13 @@ These are repo and PyPI settings a maintainer must do once. Nothing here can be 
 Settings to apply to `main` once the repository is on GitHub (Settings, then Branches, then a rule
 for `main`):
 
-- Require a pull request before merging, with at least one approval.
+- Require a pull request before merging. Approvals are not required while there is one maintainer,
+  because GitHub doesn't let an author approve their own PR. Add an approval once there's a second maintainer.
 - Require status checks to pass before merging:
-  - `CI / test (3.9)`, `CI / test (3.10)`, `CI / test (3.11)`, `CI / test (3.12)` and `CI / test (3.13)``
-  - `PR title / title`
+  - `test (3.9)`, `test (3.10)`, `test (3.11)`, `test (3.12)` and `test (3.13)`
+  - `title`
 - Require branches to be up to date before merging.
-- Require linear history, and allow only squash merges.
+- Require linear history, and allow only squash merges. Delete branches on merge.
 - Block force pushes and branch deletion.
 
 The release PR goes through the same rules as any other PR.
