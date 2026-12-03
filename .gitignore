@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+.env.*
+# Never commit a private key, even a throwaway one.
+*.pem
+*.key
+gyvar-keygen-output*
+.DS_Store

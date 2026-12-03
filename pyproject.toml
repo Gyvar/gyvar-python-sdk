@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gyvar-python-sdk"
+version = "0.0.1"
+description = "Official Python SDK for the Gyvar payments API: Ed25519 request signing, typed /v1 resources, and webhook verification."
+readme = "README.md"
+license = { text = "UNLICENSED" }
+requires-python = ">=3.9"
+dependencies = ["cryptography>=42"]
+keywords = ["gyvar", "payments", "bitcoin", "stablecoin", "ed25519", "api"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gyvar"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/gyvar", "tests", "README.md", "CHANGELOG.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra"
