@@ -86,7 +86,7 @@ def test_my_egress_ip_is_unauthenticated(make_client):
     client, transport = make_client(lambda _c: json_reply(200, {"data": {"ip": "203.0.113.10"}}))
 
     assert client.my_egress_ip() == "203.0.113.10"
-    assert transport.calls[0].url == "https://api.gyvar.com/api/ip"
+    assert transport.calls[0].url == "https://api.gyvar.com/v1/ip"
     assert "X-Gyvar-Key" not in transport.calls[0].headers
 
 
