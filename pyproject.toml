@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "gyvar-python-sdk"
-version = "0.0.1"
+version = "0.1.0"
 description = "Official Python SDK for the Gyvar payments API: Ed25519 request signing, typed /v1 resources, and webhook verification."
 readme = "README.md"
 license = { text = "UNLICENSED" }
