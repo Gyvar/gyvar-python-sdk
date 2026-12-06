@@ -132,9 +132,9 @@ class Gyvar:
 
     def my_egress_ip(self) -> str:
         """The address the server sees for this machine. Unauthenticated: no key is sent."""
-        response = self._transport("GET", f"{self._base_url}/api/ip", {}, None)
+        response = self._transport("GET", f"{self._base_url}/v1/ip", {}, None)
         if not 200 <= response.status < 300:
-            raise GyvarError(response.status, "ip_lookup_failed", f"GET /api/ip returned {response.status}")
+            raise GyvarError(response.status, "ip_lookup_failed", f"GET /v1/ip returned {response.status}")
         body = _parse_body(response.body, response.status) or {}
         data = body.get("data") or {}
         return str(data.get("ip", ""))
